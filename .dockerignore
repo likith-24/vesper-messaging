@@ -1,0 +1,14 @@
+node_modules
+dist
+target
+.runtime
+test-results
+playwright-report
+.git
+
+# Keep deployment credentials and local overrides outside version control and build context.
+.env
+.env.*
+!.env.example
+*.pem
+*.key

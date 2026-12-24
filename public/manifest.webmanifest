@@ -1,0 +1,14 @@
+{
+  "id": "/",
+  "name": "Vesper Messenger",
+  "short_name": "Vesper",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#17152b",
+  "theme_color": "#17152b",
+  "icons": [
+    { "src": "/icons/vesper-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/vesper-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

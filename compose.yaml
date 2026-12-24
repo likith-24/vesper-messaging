@@ -1,0 +1,99 @@
+name: still-messenger
+x-backend: &backend
+  image: still-messenger:local
+  build: .
+  environment: &backend-env
+    MESSENGER_LOCAL_DEV: "true"
+    BIND_ADDRESS: "0.0.0.0"
+    PRIVATE_PROXY_BACKEND: "true"
+    PRIVATE_PROXY_TOKEN: "local-demo-proxy-value-only-123456789"
+    PUBLIC_ORIGIN: "http://127.0.0.1:8080"
+    DATABASE_URL: "jdbc:postgresql://db:5432/messenger"
+    REDIS_HOST: "redis"
+    S3_ENDPOINT: "http://storage:9000"
+    S3_UPLOAD_ORIGIN: "http://127.0.0.1:9010"
+    ATTACHMENT_LIMIT_MIB: "${ATTACHMENT_LIMIT_MIB:-64}"
+    STORY_LIMIT_MIB: "${STORY_LIMIT_MIB:-32}"
+    GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+    GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    storage:
+      condition: service_started
+  healthcheck:
+    test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+    interval: 5s
+    timeout: 4s
+    retries: 12
+    start_period: 12s
+  stop_grace_period: 20s
+
+services:
+  proxy:
+    image: nginx:1.28-alpine
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      app:
+        condition: service_healthy
+    volumes:
+      - ./infra/nginx/messenger.conf.template:/etc/nginx/templates/default.conf.template:ro
+    environment:
+      NGINX_ENVSUBST_FILTER: "^STILL_"
+      STILL_RESOLVER: "127.0.0.11"
+      STILL_BACKEND_1: "app:8080"
+      STILL_BACKEND_2: "app2:8080"
+      STILL_PROXY_TOKEN: "local-demo-proxy-value-only-123456789"
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 8
+    stop_signal: SIGQUIT
+    stop_grace_period: 20s
+  app:
+    <<: *backend
+    environment:
+      <<: *backend-env
+      INSTANCE_NAME: "app"
+  app2:
+    <<: *backend
+    profiles: ["scale"]
+    environment:
+      <<: *backend-env
+      INSTANCE_NAME: "app2"
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: messenger
+      POSTGRES_USER: messenger
+      POSTGRES_PASSWORD: review-local-database
+    volumes: [postgres:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U messenger -d messenger"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+  redis:
+    image: redis:8-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 12
+  storage:
+    image: rustfs/rustfs:1.0.6
+    ports: ["127.0.0.1:9010:9000"]
+    environment:
+      RUSTFS_ACCESS_KEY: review-local-database
+      RUSTFS_SECRET_KEY: review-local-storage-only
+      RUSTFS_ADDRESS: "0.0.0.0:9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+      RUSTFS_CORS_ALLOWED_ORIGINS: "http://127.0.0.1:8080"
+    volumes: [objects:/data]
+volumes:
+  postgres:
+  objects:

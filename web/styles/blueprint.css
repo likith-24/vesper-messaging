@@ -1,0 +1,250 @@
+:root, [data-theme="obsidian"] {
+  --color-primary: #03010a;
+  --color-secondary: #8b5cf6;
+  --color-tertiary: #f5f3ff;
+
+  --bg-canvas: var(--color-primary);
+  --bg-ambient: radial-gradient(circle at 22% 18%, rgba(124, 58, 237, 0.22), transparent 48%),
+                radial-gradient(circle at 78% 82%, rgba(56, 189, 248, 0.14), transparent 52%),
+                radial-gradient(circle at 50% 50%, #09041c 0%, #020107 100%);
+  --starfield-opacity: 1;
+  --card-glass: rgba(16, 10, 38, 0.62);
+  --card-elevated: rgba(24, 16, 54, 0.84);
+  --row-hover: rgba(255, 255, 255, 0.065);
+  --bubble-sent: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+  --bubble-recv: rgba(255, 255, 255, 0.085);
+  --notif-surface: rgba(18, 12, 42, 0.92);
+  --notif-badge: linear-gradient(135deg, #f59e0b 0%, #fde047 100%);
+  --notif-badge-text: #1c1917;
+  --text-primary: #f8fafc;
+  --text-secondary: rgba(226, 232, 240, 0.76);
+  --text-muted: rgba(148, 163, 184, 0.65);
+  --accent: #a78bfa;
+  --accent-soft: rgba(139, 92, 246, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.14);
+  --shadow-float: 0 32px 72px -16px rgba(0, 0, 0, 0.78), 0 8px 24px -6px rgba(88, 28, 135, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --shadow-pill: 0 14px 36px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  --btn-glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(243, 238, 255, 0.92) 100%);
+  --btn-glass-text: #0f0724;
+  --btn-glass-border: rgba(255, 255, 255, 0.85);
+  --btn-glass-shadow: 0 10px 26px -6px rgba(139, 92, 246, 0.36), inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+[data-theme="pure-white"], .galaxy-user[data-theme="pure-white"], body:has(.galaxy-user[data-theme="pure-white"]) .dialog-content {
+  --color-primary: #dfe6f2;
+  --color-secondary: #007aff;
+  --color-tertiary: #0f172a;
+
+  --bg-canvas: var(--color-primary);
+  --bg-ambient: radial-gradient(circle at 18% 14%, rgba(0, 122, 255, 0.14), transparent 46%),
+                radial-gradient(circle at 82% 84%, rgba(99, 102, 241, 0.12), transparent 50%),
+                linear-gradient(180deg, #eaeff7 0%, #d4deec 100%);
+  --starfield-opacity: 0;
+  --card-glass: rgba(255, 255, 255, 0.88);
+  --card-elevated: rgba(255, 255, 255, 0.98);
+  --row-hover: rgba(15, 23, 42, 0.06);
+  --bubble-sent: linear-gradient(135deg, #007aff 0%, #2563eb 100%);
+  --bubble-recv: #eef2f8;
+  --notif-surface: rgba(255, 255, 255, 0.98);
+  --notif-badge: linear-gradient(135deg, #0284c7 0%, #38bdf8 100%);
+  --notif-badge-text: #ffffff;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #007aff;
+  --accent-soft: rgba(0, 122, 255, 0.12);
+  --border-subtle: rgba(15, 23, 42, 0.10);
+  --shadow-float: 0 30px 68px -16px rgba(15, 23, 42, 0.22), 0 8px 22px -6px rgba(15, 23, 42, 0.10), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --shadow-pill: 0 14px 34px -8px rgba(15, 23, 42, 0.18), 0 2px 8px -2px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 1);
+  --btn-glass-bg: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
+  --btn-glass-text: #ffffff;
+  --btn-glass-border: rgba(15, 23, 42, 0.20);
+  --btn-glass-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+/* Apple OS Top-to-Down Appearance Transition Veil */
+@keyframes appleTopDownWipe {
+  0%   { opacity: 0; transform: translate3d(0, -18%, 0); }
+  35%  { opacity: 0.96; transform: translate3d(0, 0%, 0); }
+  70%  { opacity: 0.85; transform: translate3d(0, 6%, 0); }
+  100% { opacity: 0; transform: translate3d(0, 18%, 0); }
+}
+.theme-fade-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  will-change: transform, opacity;
+  animation: appleTopDownWipe 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Zero Visible Scrollbars Globally */
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  background-color: var(--bg-canvas);
+  background-image: var(--bg-ambient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  transition: background 0.45s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+  overflow-x: hidden;
+}
+
+/* Floating Glass Islands & Specular Borders */
+.float-island {
+  position: relative;
+  background: var(--card-glass);
+  backdrop-filter: blur(36px) saturate(210%);
+  -webkit-backdrop-filter: blur(36px) saturate(210%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-float);
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.float-island::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(224,231,255,0.42) 0%, rgba(56,189,248,0.14) 32%, rgba(255,255,255,0.03) 62%, rgba(165,180,252,0.28) 100%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.float-pill {
+  background: var(--card-elevated);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-pill);
+}
+
+/* High-Contrast Glossy Action Buttons */
+.chromatic-btn {
+  position: relative;
+  overflow: hidden;
+  background: var(--btn-glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  color: var(--btn-glass-text) !important;
+  box-shadow: var(--btn-glass-shadow);
+  border: 1px solid var(--btn-glass-border);
+}
+
+/* Thin 1px Pen-Line Champagne-Gold Story Rings */
+@keyframes storyStarlightGlow {
+  0%, 100% { box-shadow: 0 0 8px 1px rgba(251, 191, 36, 0.34), 0 0 18px 2px rgba(192, 132, 252, 0.22); }
+  50%      { box-shadow: 0 0 13px 2px rgba(253, 224, 71, 0.52), 0 0 24px 4px rgba(167, 139, 250, 0.32); }
+}
+.story-starlight-ring {
+  padding: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(254, 240, 138, 0.92) 0%, rgba(245, 158, 11, 0.72) 50%, rgba(233, 213, 255, 0.82) 100%);
+  animation: storyStarlightGlow 3.2s ease-in-out infinite;
+}
+.story-starlight-ring-idle {
+  padding: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(253, 230, 138, 0.35), rgba(216, 180, 254, 0.24));
+  box-shadow: 0 0 8px rgba(251, 191, 36, 0.14);
+}
+
+.galaxy-user {
+  --paper: var(--card-elevated);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-subtle);
+  --fill: var(--row-hover);
+  --glass: var(--card-glass);
+  --sent: var(--bubble-sent);
+  --received: var(--bubble-recv);
+  --unread: var(--notif-badge);
+  background: var(--bg-ambient), var(--bg-canvas);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", system-ui, sans-serif;
+  padding: 16px 0 40px;
+}
+.galaxy-user[data-theme=pure-white] {
+  --paper: var(--card-elevated);
+  --ink: var(--text-primary);
+  --muted: var(--text-secondary);
+  --line: var(--border-subtle);
+  --fill: var(--row-hover);
+  --sent: var(--bubble-sent);
+  --received: var(--bubble-recv);
+  --unread: var(--notif-badge);
+  background: var(--bg-ambient), var(--bg-canvas);
+}
+#space-canvas { opacity: var(--starfield-opacity, 1); transition: opacity .85s ease; }
+.galaxy-user .main-shell, .galaxy-user .topbar { max-width: 1440px; }
+.galaxy-user .main-shell { padding-top: 16px; }
+.galaxy-user .topbar.float-pill { background: var(--card-elevated); box-shadow: var(--shadow-pill); border-radius: 999px; }
+.galaxy-user .topbar-inner { display: flex; justify-content: space-between; }
+.galaxy-user .brand-mark { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#7c3aed,#38bdf8); }
+.e2ee-pill[data-live=true]::before { content: ''; display: inline-block; margin-right: 5px; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+.galaxy-user .appearance summary, .galaxy-user .layout-toggle, .galaxy-user .identity-button,
+.galaxy-user .mobile-back { border-radius: 999px; font-size: .75rem; }
+.galaxy-user .mobile-back { background: var(--row-hover); }
+.galaxy-user .notification-toast, .galaxy-user[data-theme=pure-white] .notification-toast {
+  background: var(--notif-surface); color: var(--text-primary); border: 1px solid var(--border-subtle);
+}
+.galaxy-user .unread-count { color: var(--notif-badge-text); }
+.galaxy-user .bell-button { border-radius: 50%; width: 36px; height: 36px; }
+.galaxy-user .bell-button i { animation: storyStarlightGlow 3.2s ease-in-out infinite; }
+.galaxy-user .unread-count, .galaxy-user .bell-button i { background: var(--notif-badge); }
+.galaxy-user .person-button:hover { background: var(--row-hover); }
+.galaxy-user .person-button[aria-current=true] { background: var(--accent-soft); }
+.galaxy-user .sidebar :is(.search,.search input) { border-radius: 999px; }
+.galaxy-user .sidebar h2, .galaxy-user :is(.stories-header,.posts-panel > header) h2 { font-size: 1.25rem; letter-spacing: -.025em; }
+.galaxy-user .primary, body:has(.galaxy-user) .dialog-content .primary {
+  background: var(--btn-glass-bg); color: var(--btn-glass-text); border: 1px solid var(--btn-glass-border);
+  box-shadow: var(--btn-glass-shadow); border-radius: 999px;
+}
+.galaxy-user .hub-track > .float-island { min-height: 0; border-radius: 32px; overflow: hidden; }
+.galaxy-user .hub-shell { display: flex; flex-direction: column; }
+.galaxy-user .hub-shell > .panel { flex: 1; min-height: 0; overflow-y: auto; border: 0; background: transparent; box-shadow: none; backdrop-filter: none; border-radius: inherit; }
+.galaxy-user .stories-panel { display: flex; flex-direction: column; }
+.galaxy-user .story-grid { flex-shrink: 0; }
+.galaxy-user .story-author :is(.story-starlight-ring,.story-starlight-ring-idle) { width: auto; }
+.galaxy-user .story-author .avatar { display: grid; place-items: center; width: 44px; height: 44px; border: 0; outline: 0; background: var(--card-elevated); box-shadow: none; animation: none; }
+.galaxy-user .featured-story { flex: 1; min-height: 170px; display: flex; isolation: isolate; border-radius: 26px; }
+.galaxy-user .featured-story :is(img,video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+.featured-story::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 28%,#020617df); pointer-events: none; }
+.featured-expand, .featured-caption { position: absolute; z-index: 1; color: white; }
+.featured-expand { top: 12px; right: 12px; padding: 6px 12px; border-radius: 999px; background: #03010a9c; }
+.featured-caption { bottom: 13px; left: 13px; }
+.featured-caption p { margin: 3px 0 8px; }
+body:has(.galaxy-user) .dialog-content:has(.story-viewer) { border-radius: 36px; max-height: 88vh; overflow-y: auto; }
+.galaxy-user .post-card { border-radius: 24px; padding: 16px; }
+.galaxy-user .post-card .avatar { width: 28px; height: 28px; }
+.galaxy-user .sandbox-shell { height: 112px; overflow: hidden; border-radius: 16px; border: 1px solid var(--border-subtle); background: #020617; color-scheme: dark; }
+.galaxy-user .sandbox-shell iframe { display: block; height: 100%; width: 100%; background: transparent; border-radius: 0; }
+@media (min-width: 1024px) {
+  .galaxy-user .topbar .tabs { display: none; }
+  .galaxy-user .hub-track { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+  .galaxy-user .hub-track.hub-stacked { grid-template-columns: minmax(0,1fr); max-width: 768px; margin-inline: auto; }
+  .galaxy-user .hub-track > [data-hub] { height: 610px; }
+}
+@media (max-width: 1023px) {
+  .galaxy-user .hub-shell { height: max(470px, calc(100dvh - 166px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #space-canvas, .float-island, .story-starlight-ring, .galaxy-user .bell-button i { animation: none; transition: none; }
+}
